@@ -16,15 +16,12 @@ void setup(){
 void loop(){ 
   // เมื่อมีการกดปุ่ม button_pin เข้ามา
   if(digitalRead(button_pin) == BUTTON_PRESSED ) {
+
     Serial.println("[Button] pressed");
 
-    static bool working = false;
     static EasyFreeRTOS32 task;
-
-    // หากยังไม่ได้อยู่ระหว่างทำงานเดิมค้างอยู่
-    if(!working) {
+    if(!task.started() ) {                  // หาก task ยังไม่ได้อยู่ระหว่างทำงานเดิมค้างอยู่
       Serial.println("[EasyFreeRTOS32] เริ่มทำงานที่ต้องการ");
-      working = true;
       task.start([working, task](void*){
         //----------------------------------------
         // จะทำอะไรให้วางตรงนี้
@@ -34,7 +31,6 @@ void loop(){
         DELAY(1000);
         Serial.println("Hello World3");
         //----------------------------------------
-        working = false;
         task.del();                         // ทำลาย task ทิ้ง หลังทำงานที่ต้องการเสร็จ
       });
     }
