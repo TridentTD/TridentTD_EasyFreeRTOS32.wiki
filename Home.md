@@ -20,9 +20,7 @@ void loop(){
     Serial.println("[Button] pressed");
 
     static EasyFreeRTOS32 task;
-    if( task.started() ) {                  // หาก task ยังอยู่ระหว่างทำงานเดิมค้างอยู่
-      Serial.println("[EasyFreeRTOS32] task ระหว่างทำงานเดิมอยู่ ...");
-    } else {                                // หาก task ไม่ได้อยู่ระหว่างทำงานเดิมค้าง หรือมีการทำลาย task เดิมไปเรียบร้อยแล้ว
+    if( !task.started() ) {                 // หาก task ไม่ได้อยู่ระหว่างทำงานเดิมค้าง หรือมีการทำลาย task เดิมไปเรียบร้อยแล้ว
       Serial.println("[EasyFreeRTOS32] task เริ่ม9hoทำงานที่ต้องการ");
       task.start([working, task](void*){
         //----------------------------------------
