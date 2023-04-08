@@ -21,7 +21,7 @@ void loop(){
 
     static EasyFreeRTOS32 task;
     if( !task.started() ) {                 // หาก task ไม่ได้อยู่ระหว่างทำงานเดิมค้าง หรือมีการทำลาย task เดิมไปเรียบร้อยแล้ว
-      Serial.println("[EasyFreeRTOS32] task เริ่ม9hoทำงานที่ต้องการ");
+      Serial.println("[EasyFreeRTOS32] task เริ่มทำงานที่ต้องการ");
       task.start([task](void*){
         //----------------------------------------
         // จะทำอะไรให้วางตรงนี้
